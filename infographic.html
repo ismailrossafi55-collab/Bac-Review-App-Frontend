@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجزوءة الوضع البشري - الباكالوريا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #002060;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .concept {
+            margin-bottom: 50px;
+            border: 3px solid #002060;
+            border-radius: 10px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
+        }
+
+        .concept-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            background: #002060;
+            padding: 15px 20px;
+            margin: -30px -30px 20px -30px;
+            border-radius: 7px 7px 0 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .concept-icon {
+            font-size: 2em;
+        }
+
+        .axes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .axis {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .axis-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #002060;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #002060;
+        }
+
+        .philosopher {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .philosopher:last-child {
+            margin-bottom: 0;
+        }
+
+        .philosopher-name {
+            font-weight: bold;
+            color: #002060;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .philosopher-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .philosopher-stance {
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .philosopher-quote {
+            background: white;
+            border-left: 3px solid #764ba2;
+            padding: 10px 12px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #764ba2;
+            font-weight: 500;
+            font-size: 0.95em;
+            border-radius: 3px;
+        }
+
+        .philosopher-explanation {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #8B3A3A 0%, #C41E3A 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .summary-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid white;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .summary-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffeb3b;
+        }
+
+        .final-note {
+            text-align: center;
+            background: #002060;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .print-button {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .print-button button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .print-button button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-button {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .axes {
+                grid-template-columns: 1fr;
+            }
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            .title {
+                font-size: 1.8em;
+            }
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- العنوان الرئيسي -->
+        <div class="title">🌍 مجزوءة الوضع البشري</div>
+        <div class="subtitle">المنهاج المغربي - الباكالوريا (شعبة العلوم التجريبية)</div>
+
+        <!-- زر الطباعة -->
+        <div class="print-button">
+            <button onclick="window.print()">🖨️ طباعة / تحميل PDF</button>
+        </div>
+
+        <!-- المفهوم الأول: الشخص -->
+        <div class="concept">
+            <div class="concept-title">
+                <span class="concept-icon">👤</span>
+                <span>المفهوم الأول: الشخص</span>
+            </div>
+
+            <div class="axes">
+                <!-- المحور الأول: الشخص والهوية -->
+                <div class="axis">
+                    <div class="axis-title">1️⃣ محور الشخص والهوية</div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">1</span>
+                            جان بول سارتر
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الوجود يسبق الماهية، والإنسان حر في تشكيل هويته.
+                        </div>
+                        <div class="philosopher-quote">
+                            « الوجود يسبق الماهية »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: الإنسان لا يولد بطبيعة محددة بل يصنع ذاته بحرية واختياراته.
+                        </div>
+                    </div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">2</span>
+                            ديفيد هيوم
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الهوية مجموعة من الانطباعات والتجارب المتعاقبة.
+                        </div>
+                        <div class="philosopher-quote">
+                            « الذات حزمة من الإدراكات »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: الهوية الشخصية تتغير باستمرار عبر التجارب والانطباعات الحسية.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحور الثاني: الشخص قيمة -->
+                <div class="axis">
+                    <div class="axis-title">2️⃣ محور الشخص قيمة</div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">1</span>
+                            إيمانويل كانط
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الشخص يمتلك كرامة مطلقة وليس مجرد وسيلة.
+                        </div>
+                        <div class="philosopher-quote">
+                            « اعمل الإنسانية في شخصك ودائماً كغاية لا كوسيلة فقط »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: قيمة الإنسان مستمدة من عقله وكرامته الأخلاقية وليس من منفعته.
+                        </div>
+                    </div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">2</span>
+                            مارتن بوبر
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الشخص يتحقق من خلال العلاقة الحوارية مع الغير.
+                        </div>
+                        <div class="philosopher-quote">
+                            « كل حياة حقيقية هي لقاء »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: إنسانية الشخص تتحقق بالاعتراف المتبادل والتواصل الحقيقي مع الآخرين.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- المفهوم الثاني: الغير -->
+        <div class="concept">
+            <div class="concept-title">
+                <span class="concept-icon">👥</span>
+                <span>المفهوم الثاني: الغير</span>
+            </div>
+
+            <div class="axes">
+                <!-- المحور الأول: وجود الغير -->
+                <div class="axis">
+                    <div class="axis-title">1️⃣ محور وجود الغير</div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">1</span>
+                            فريدريش هيغل
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الذات لا تكون ذاتاً إلا من خلال الاعتراف بالغير.
+                        </div>
+                        <div class="philosopher-quote">
+                            « الذات لا تكون ذاتاً من خلال الآخر »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: وعي الإنسان بذاته يتطلب وجود غير يعترف به ويعترف بوجوده.
+                        </div>
+                    </div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">2</span>
+                            إيمانويل ليفيناس
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> الغير يحمل نداء أخلاقياً يفرض على الذات المسؤولية.
+                        </div>
+                        <div class="philosopher-quote">
+                            « وجه الآخر يتحدث إليّ »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: الالتقاء بالغير يفرض علينا التزاماً أخلاقياً مطلقاً بالاحترام والمسؤولية.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحور الثاني: معرفة الغير -->
+                <div class="axis">
+                    <div class="axis-title">2️⃣ محور معرفة الغير</div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">1</span>
+                            ماكس شيلر
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> نعرف الغير عبر التعاطف والمشاركة الوجدانية.
+                        </div>
+                        <div class="philosopher-quote">
+                            « وجه الآخر يثير في بوعي من القلب »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: معرفة الغير لا تتم عقلياً فقط بل عبر الشعور والتعاطف العاطفي معه.
+                        </div>
+                    </div>
+
+                    <div class="philosopher">
+                        <div class="philosopher-name">
+                            <span class="philosopher-number">2</span>
+                            ميشيل فوكو
+                        </div>
+                        <div class="philosopher-stance">
+                            <strong>الموقف:</strong> معرفة الغير تتشكل عبر السلطة والخطابات الاجتماعية.
+                        </div>
+                        <div class="philosopher-quote">
+                            « المعرفة قوة »
+                        </div>
+                        <div class="philosopher-explanation">
+                            شرح: صورة الغير تُبنى بواسطة الثقافة والخطابات والسلطات الاجتماعية والسياسية.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الخلاصة النهائية -->
+        <div class="summary">
+            <div class="summary-title">📋 الخلاصة النهائية</div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <strong>1️⃣ الشخص والهوية:</strong>
+                    هوية الشخص ليست ثابتة أو معطاة، بل هي نتيجة اختياراته الحرة وتجاربه المتراكمة عبر الزمن.
+                </div>
+                <div class="summary-item">
+                    <strong>2️⃣ الشخص كقيمة:</strong>
+                    للشخص كرامة أخلاقية مطلقة، وتتحقق إنسانيته عبر الاعتراف المتبادل والعلاقة الحوارية مع الآخرين.
+                </div>
+                <div class="summary-item">
+                    <strong>3️⃣ وجود الغير:</strong>
+                    الغير ليس مجرد شيء أو وسيلة، بل هو موجود حر يفرض على الذات التزاماً أخلاقياً ويساهم في تشكيل وعيها بذاتها.
+                </div>
+                <div class="summary-item">
+                    <strong>4️⃣ معرفة الغير:</strong>
+                    معرفة الغير لا تتم بطريقة موضوعية بحتة، بل عبر التعاطف الإنساني والسياقات الثقافية والاجتماعية.
+                </div>
+            </div>
+        </div>
+
+        <!-- الملاحظة النهائية -->
+        <div class="final-note">
+            ✨ <strong>الإنسان كائن حر بمسؤوليته عن ذاته وتفاعله مع الآخرين، ويتحدد عبر علاقته بالغير.</strong> ✨
+        </div>
+    </div>
+</body>
+</html>
